@@ -16,7 +16,7 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='testing_data',
+    dag_id='rehab_patient_data',
     default_args=default_args,
     schedule=timedelta(minutes=5)
 )
