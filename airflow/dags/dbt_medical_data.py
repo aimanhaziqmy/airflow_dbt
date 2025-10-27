@@ -4,27 +4,8 @@ from airflow.operators.python import PythonOperator
 # from airflow.providers.docker.operators.docker import DockerOperator
 from datetime import datetime, timedelta
 # from docker.types import Mount
-
-def load_data():
-    print("load data to database")
-
-def load_yaml():
-    print("load yaml config")
-
-def consolidate_fragemented_rows():
-    print("transform")
-
-def expand_nested_data():
-    print("expand nested data")
-
-def clean_and_normalised_data():
-    print("clean and normalised data")
-
-def auto_label():
-    print("auto label the data")
-
-def extract_data():
-    print("extract data")
+sys.path.append('/opt/airflow/api-request')
+from helper_functions import load_data, load_yaml, consolidate_fragemented_rows, expand_nested_data, clean_and_normalised_data, auto_label, extract_data
 
 default_args = {
     'description':'A DAG to ochestrate data',
@@ -33,9 +14,9 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='medical_data_pipeline',
+    dag_id='staging_semi_structured_data_pipeline',
     default_args=default_args,
-    schedule=timedelta(minutes=1)
+    schedule=timedelta(minutes=20)
 )
 
 with dag:

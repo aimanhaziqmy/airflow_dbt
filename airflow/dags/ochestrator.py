@@ -17,7 +17,7 @@ default_args = {
     'catchup': False,
 }
 dag = DAG(
-    dag_id='cardiology-api-dbt-ochestrator',
+    dag_id='staging-test-dbt-ochestrator',
     default_args=default_args,
     schedule=timedelta(minutes=1)
 )
